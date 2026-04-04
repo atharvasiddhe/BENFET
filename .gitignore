@@ -19,8 +19,9 @@ uploads/*
 !uploads/.gitkeep
 analysis_cache/*
 !analysis_cache/.gitkeep
-models/current/*
-!models/current/.gitkeep
+# ALLOW model files to be deployed
+# models/current/*
+# !models/current/.gitkeep
 reports/generated/*
 !reports/generated/.gitkeep
 

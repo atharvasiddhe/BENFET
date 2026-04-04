@@ -300,8 +300,7 @@ def predict(analysis_id):
     try:
         import pandas as pd
         from ml.model_manager import load_model
-        from xai.explainer import explain_batch
-
+        
         print(f"[PREDICT] Starting prediction for {analysis_id}")
         print(f"[PREDICT] Loading model...")
         classifier, preprocessor, model_meta = load_model()
@@ -320,15 +319,29 @@ def predict(analysis_id):
         results = classifier.predict_with_details(X)
         
         print(f"[PREDICT] Generating explanations...")
-        explanations = explain_batch(classifier, X)
+        try:
+            from xai.explainer import explain_batch
+            explanations = explain_batch(classifier, X)
+        except (ImportError, ModuleNotFoundError) as e:
+            print(f"[WARNING] XAI module not available: {str(e)}")
+            # Fallback: generate simple explanations without XAI
+            explanations = [
+                {
+                    'prediction': r.get('prediction', 'unknown'),
+                    'confidence': r.get('confidence', 0),
+                    'top_features': [],
+                    'explanation_text': f"{r.get('prediction', 'unknown')} ({round(r.get('confidence', 0)*100, 1)}%)"
+                }
+                for r in results
+            ]
 
         record['predictions'] = results
         record['explanations'] = [
             {
-                'prediction': e['prediction'],
-                'confidence': e['confidence'],
-                'top_features': e['top_features'],
-                'explanation_text': e['explanation_text'],
+                'prediction': e.get('prediction', 'unknown'),
+                'confidence': e.get('confidence', 0),
+                'top_features': e.get('top_features', []),
+                'explanation_text': e.get('explanation_text', str(e)),
             }
             for e in explanations
         ]

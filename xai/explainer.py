@@ -80,7 +80,6 @@ def explain_batch(classifier, X):
         list of explanation dicts
     """
     from concurrent.futures import ThreadPoolExecutor
-    import threading
     
     # Compute and cache importances a single time for the whole batch
     cached_importances = classifier.get_feature_importances(FEATURE_COLUMNS)

@@ -1,0 +1,25 @@
+{
+  "name": "benfet_model",
+  "created_at": "2026-04-03T23:53:11.309706",
+  "class_labels": [
+    "cryptominer",
+    "database_sync",
+    "ddos_bot",
+    "email_client",
+    "file_transfer",
+    "gaming",
+    "malware_c2",
+    "smart_home_device",
+    "ssh_user",
+    "video_streamer",
+    "voip_user",
+    "vpn_user",
+    "web_browser"
+  ],
+  "is_trained": true,
+  "train_accuracy": 1.0,
+  "cv_mean_accuracy": 0.9988,
+  "cv_std": 0.0009,
+  "n_samples": 2600,
+  "n_classes": 13
+}
