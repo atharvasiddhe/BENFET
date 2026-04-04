@@ -617,3 +617,4 @@ if __name__ == '__main__':
     print("   78 Features | Live Capture | PDF Reports")
     print("="*60 + "\n")
     app.run()
+
