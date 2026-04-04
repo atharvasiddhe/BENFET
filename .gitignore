@@ -1,0 +1,32 @@
+# Environment
+.venv/
+venv/
+env/
+*.py[cod]
+__pycache__/
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project-specific
+.DS_Store
+uploads/*
+!uploads/.gitkeep
+analysis_cache/*
+!analysis_cache/.gitkeep
+models/current/*
+!models/current/.gitkeep
+reports/generated/*
+!reports/generated/.gitkeep
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
