@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 SERVER_URL = "http://localhost:5000"
-TEST_PCAP = r"c:\Users\prith\Desktop\BENFET_fixed\datasets\real_world\dns_traffic.pcap"
+TEST_PCAP = "datasets/real_world/dns_traffic.pcap"
 
 def test_upload():
     """Test PCAP upload endpoint."""
